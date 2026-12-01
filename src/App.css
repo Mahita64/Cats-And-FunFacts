@@ -1,38 +1,243 @@
+body {
+  margin: 0;
+}
+
 .App {
-  text-align: center;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  overflow: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
+.steam {
+  position: absolute;
+  top: 61%;
+  left: 78%;
+  width: 7%;
+
+  image-rendering: pixelated;
+  animation: steamMove 1s steps(1) infinite;
+}
+
+
+
+/* Common properties for both cat buttons */
+.cat-button {
+  position: absolute;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.cat-button img {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.cat-button .orange-purr {
+  position: absolute;
+  top: -21%;
+  left: 10%;
+  width: 100%;
+
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.cat-button:hover .orange-purr {
+  opacity: 1;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.cat-button .white-purr {
+  position: absolute;
+  top: -21%;
+  left: 1%;
+  width: 110%;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.cat-button:hover .white-purr {
+  opacity: 1;
+}
+
+/* Orange cat positions */
+.orange-cat-sleeping {
+  top: 55%;
+  left: 21%;
+  width: 23%;
+}
+
+.orange-cat-awake {
+  top: 48%;
+  left: 21%;
+  width: 23%;
+}
+
+/* White cat positions */
+.white-cat-sleeping {
+  top: 13%;
+  left: 24%;
+  width: 19%;
+}
+
+.white-cat-awake {
+  top: 8%;
+  left: 23%;
+  width: 20%;
+}
+
+/* Common sleeping animation */
+.sleeping img {
+  animation: moveCat 2s steps(1) infinite;
+  transform-origin: bottom;
+}
+
+/*  SNOOZE CSS */
+.orange-cat-snooze{
+  position: absolute;
+  top: 53%;
+  left: 39%;
+  width: 13%;
+  image-rendering: pixelated;
+}
+
+.white-cat-snooze{
+  position: absolute;
+  top: 12%;
+  left: 39%;
+  width: 13%;
+  image-rendering: pixelated;
+}
+
+
+
+/* TALKING CLOUDS */
+.orange-talking {
+  position: absolute;
+  top: 44%;
+  left: 45%;
+  width: 52%;
+}
+
+.orange-talking img {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.orange-cat-quote {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 62%;
+
+  margin: 0;
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 14px;
+  color: #1eb470;
+  text-align: center;
+
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+
+  overflow-wrap: break-word;
+  overflow-y: auto;
 }
 
-.App-link {
-  color: #61dafb;
+
+.white-talking {
+  position: absolute;
+  top: 5%;
+  left: 44%;
+  width: 52%;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.white-talking img {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.white-cat-quote {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 62%;
+
+  margin: 0;
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 16px;
+  color: #0077b6;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow-wrap: break-word;
+  overflow-y: auto;
+}
+
+
+@keyframes moveCat {
+  0%, 100% {
+      transform: scaleY(1.05);
+      transform-origin:  bottom;
   }
-  to {
-    transform: rotate(360deg);
+
+  50% {
+      transform: scaleY(1);
+      transform-origin:  bottom;
+  }
+}
+
+@keyframes steamMove {
+  0%, 100% {
+      transform: scaleX(1);
+  }
+
+  50% {
+      transform: scaleX(-1);
+  }
+}
+
+.orange-cat-sleeping, .white-cat-sleeping {
+  animation: catHop 0.4s ease-in-out;
+}
+
+.orange-cat-awake, .white-cat-awake {
+  animation: catHopAwake 0.4s ease-in-out;
+}
+
+@keyframes catHopAwake {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes catHop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
   }
 }
