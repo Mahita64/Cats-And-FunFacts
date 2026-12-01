@@ -1,46 +1,102 @@
-# Getting Started with Create React App
+# 🐈 Cats & FunFacts 🪄
+This app was created with a little magic, a little curiosity, and a whole lot of cat naps!
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Cats & FunFacts is a cozy pixel-art style desktop companion featuring two of your very own sleepy wizard cats who spend most of their days napping by the window. Give them a little nudge, and they will wake up to share some magic with you!
 
-## Available Scripts
+Whether you are curious for some fun facts, looking for something to do while you are bored or simply want your very own cat companions while you work, these wizards cats are here for you.
 
-In the project directory, you can run:
+## The App
 
-### `npm start`
+<p align="center">
+  <img src="screenshots/MainApp.png" width="31%" />
+  <img src="screenshots/FunFact.png" width="31%" />
+  <img src="screenshots/BoredActivity.png" width="31%" />
+</p>
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+<p align="center">
+  Sleeping State &emsp; &emsp; · &emsp; &emsp; Fun Fact Interaction &emsp; &emsp; · &emsp; &emsp;Activity Suggestion
+</p>
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Features
+- Interactive cats with sleeping and waking states.
+- Random fun facts and activity suggestions fetched through REST APIs.
+- Automatic return to sleep using timed interactions.
+- Animated pixel-art sprites and ambient cofee steam.
+- Dynamic speech bubbles with responsive text.
+- Custom draggable Electron window with themed styling
 
-### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack 
+- **React**
+- **TypeScript**
+- **Electron**
+- **CSS**
+- **HTML**
 
-### `npm run build`
+## External APIs & Resources
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Useless Facts API
+Used to retrieve random fun facts shared by the orange wizard cat.
+- Website: `https://uselessfacts.jsph.pl/`
+- Endpoint: `https://uselessfacts.jsph.pl/api/v2/facts/random?language=en`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Bored API
+Used to retrieve rrandom activity suggestions shared by the white wizard cat.
+- Website: `https://bored-api.appbrewery.com/`
+- Endpoint: `https://bored-api.appbrewery.com/random`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Typography
+- [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) — Google Fonts
 
-### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Installation and Usage
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Prerequisites
+- Node.js
+- npm
+- Git
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Clone the repository
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+git clone https://github.com/Mahita64/Cats-And-FunFacts.git
+cd Cats-And-FunFacts
+```
 
-## Learn More
+### Install dependencies
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm ci
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Build the application
+
+```bash
+npm run build
+```
+
+### Launch the desktop application
+
+```bash
+npm run electron
+```
+
+### Development Mode
+
+To run the React application in a browser:
+
+```bash
+npm start
+```
+
+After making changes, rebuild and relaunch Electron to view the updated desktop application.
+
+## Notes
+
+- An internet connection is required to retrieve facts and activity suggestions.
+- The application was developed on macOS.
+- The application currently runs through Electron and is not distributed as a standalone installer.
+
+---
+
+Made with curiosity, magic, and a love for cats. 🐱♡
