@@ -107,6 +107,11 @@ function App() {
 
 
     return (
+      <div className="window">
+        <div className="title-bar">
+            <span>Cats & Fun Facts</span>
+        </div>
+
         <div className="App"
              style={{ backgroundImage: `url(${background})` }}>
 
@@ -196,6 +201,7 @@ function App() {
             />)}
           </div>
         </div>
+      </div>
     );
 }
 

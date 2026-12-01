@@ -2,17 +2,41 @@ body {
   margin: 0;
 }
 
-.App {
+.window {
   position: relative;
   width: 100vw;
   height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 
+
+.title-bar {
+  height: 30px;
+  flex-shrink: 0;
+  background-color: #56394f;
+  color: #ffe1cb;
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.App {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
-
   overflow: hidden;
 }
+
 
 .steam {
   position: absolute;
@@ -146,7 +170,7 @@ body {
   margin: 0;
   font-family: 'Pixelify Sans', sans-serif;
   font-size: 14px;
-  color: #1eb470;
+  color: #267150;
   text-align: center;
 
   display: flex;

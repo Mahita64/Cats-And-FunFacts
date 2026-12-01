@@ -8,6 +8,8 @@ function createMainWindow() {
         width: 400,
         height: 430,
         resizable: false,
+        resizable: false,
+        titleBarStyle: 'hidden',
     });
 
     const startUrl = url.format({
